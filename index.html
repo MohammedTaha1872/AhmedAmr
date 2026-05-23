@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>❤️ عيد مبارك سعيد يا حبيبتي</title>
+    <title>❤️ كل عام وأنتِ عيدي يا حبيبتي</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -20,14 +20,13 @@
             font-family: 'Cairo', sans-serif;
             background: var(--bg-dark);
             color: #fff;
-            overflow: hidden;
+            overflow-x: hidden;
             width: 100vw;
             height: 100vh;
             perspective: 1500px;
-            user-select: none;
         }
 
-        /* ===== STAGE 1: LINE HEART DRAWING ===== */
+        /* ===== STAGE 1: NESTED HEART DRAWING ===== */
         #heart-stage {
             position: fixed; top: 0; left: 0;
             width: 100%; height: 100%;
@@ -90,7 +89,7 @@
             transform: translate(-50%, -50%) scale(1.12);
         }
 
-        /* ===== STAGE 2: 3D EID GREETING ===== */
+        /* ===== STAGE 2: 3D GREETING LANDING PAGE ===== */
         #greeting-page {
             position: fixed; top: 0; left: 0;
             width: 100%; height: 100%;
@@ -98,17 +97,15 @@
             opacity: 0; visibility: hidden;
             transition: opacity 2s ease, visibility 2s ease;
             background: radial-gradient(circle at center, #1a0033 0%, #080012 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
+            overflow-y: auto;
+            display: block;
         }
         #greeting-page.visible {
             opacity: 1; visibility: visible;
         }
 
         #bg-canvas {
-            position: absolute;
+            position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
             z-index: 1;
             pointer-events: none;
@@ -116,7 +113,7 @@
 
         /* Floating elements layer */
         .floating-elements {
-            position: absolute;
+            position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
             pointer-events: none;
             z-index: 2;
@@ -124,14 +121,183 @@
         }
         .f-item {
             position: absolute;
-            animation: itemFloat linear infinite;
+            animation: itemFloat linear forwards;
             opacity: 0;
         }
         @keyframes itemFloat {
-            0% { transform: translateY(110vh) scale(0.3) rotateX(0deg) rotateY(0deg) rotate(0deg); opacity: 0; }
+            0% { transform: translateY(110vh) scale(0.3) rotate(0deg); opacity: 0; }
             10% { opacity: 0.6; }
             90% { opacity: 0.6; }
-            100% { transform: translateY(-10vh) scale(1.2) rotateX(360deg) rotateY(360deg) rotate(360deg); opacity: 0; }
+            100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        /* Flying Money Bill */
+        .money-bill {
+            position: absolute;
+            font-size: 2.2rem;
+            pointer-events: none;
+            z-index: 3;
+            animation: floatMoney 9s linear forwards;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15));
+            transform-style: preserve-3d;
+        }
+        @keyframes floatMoney {
+            0% {
+                transform: translateY(110vh) translateX(0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.9;
+            }
+            90% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-15vh) translateX(var(--drift)) rotateX(360deg) rotateY(720deg) rotateZ(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sheep pasture area at the bottom */
+        .sheep-pasture {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 90px;
+            pointer-events: none;
+            z-index: 15;
+            overflow: hidden;
+        }
+        .sheep {
+            position: absolute;
+            bottom: 5px;
+            font-size: 2.6rem;
+            z-index: 4;
+            pointer-events: none;
+        }
+        .sheep-waddler {
+            transform-origin: bottom center;
+            display: inline-block;
+        }
+        @keyframes walkAcross {
+            0% { transform: translateX(110vw); }
+            100% { transform: translateX(-20vw); }
+        }
+        @keyframes walkBob {
+            0% { transform: translateY(0) rotate(-3deg); }
+            100% { transform: translateY(-7px) rotate(3deg); }
+        }
+
+        /* Scrolling Landing Content Wrapper */
+        .landing-scroll-wrap {
+            position: relative;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem 9rem 2rem;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6rem;
+            z-index: 5;
+        }
+
+        /* Header / Logo */
+        .landing-header {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 4px 10px rgba(255,215,0,0.3));
+        }
+
+        /* Section Title styling */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 2.5rem;
+            text-shadow: 0 0 15px rgba(255,255,255,0.15);
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 0.8rem auto 0 auto;
+        }
+
+        /* Row Layout: side-by-side banner + card */
+        .hero-row {
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            gap: 3.5rem;
+        }
+        .hero-left {
+            flex: 1.1;
+            display: flex;
+            align-items: center;
+        }
+        .hero-right {
+            flex: 0.9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Glass Frame for Images */
+        .img-frame {
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.65), 0 0 35px rgba(130,0,255,0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            background: rgba(255,255,255,0.02);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            width: 100%;
+        }
+        .img-frame:hover {
+            border-color: var(--gold);
+            transform: translateY(-10px) scale(1.015);
+            box-shadow: 0 25px 55px rgba(0,0,0,0.8), 0 0 45px rgba(255,215,0,0.25);
+        }
+        .img-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+        .img-caption {
+            background: rgba(12, 4, 20, 0.7);
+            border-top: 1px solid rgba(255,215,0,0.15);
+            padding: 1.2rem;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #f3e8f8;
+            font-weight: 600;
+        }
+
+        /* Gallery Grid Layout */
+        .gallery-section {
+            display: flex;
+            flex-direction: column;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3.5rem;
         }
 
         /* 3D Card Structure */
@@ -142,15 +308,12 @@
             align-items: center;
             width: 100%;
             height: 100%;
-            z-index: 5;
-            position: relative;
-            padding: 20px;
         }
 
         .card-3d {
             width: 100%;
-            max-width: 450px;
-            min-height: 580px;
+            max-width: 440px;
+            min-height: 560px;
             background: var(--card-bg);
             border: 2px solid rgba(255, 215, 0, 0.25);
             border-radius: 28px;
@@ -213,8 +376,8 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 130px;
-            margin-bottom: 1.2rem;
+            height: 120px;
+            margin-bottom: 1rem;
             transform: translateZ(90px);
             transform-style: preserve-3d;
             filter: drop-shadow(0 10px 20px rgba(255, 215, 0, 0.4));
@@ -225,8 +388,8 @@
             100% { transform: translateZ(105px) translateY(-12px) rotateY(12deg); }
         }
         .crescent-svg {
-            width: 110px;
-            height: 110px;
+            width: 105px;
+            height: 105px;
             transform-style: preserve-3d;
         }
         .star-pulse {
@@ -240,14 +403,14 @@
 
         /* Greeting Titles */
         .card-title {
-            font-size: 2.1rem;
+            font-size: 2rem;
             font-weight: 900;
             background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 50%, var(--gold) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             text-align: center;
-            margin-bottom: 1rem;
+            margin-bottom: 0.8rem;
             filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
             transform: translateZ(60px);
             letter-spacing: 0.5px;
@@ -258,7 +421,7 @@
             background: rgba(255, 215, 0, 0.02);
             border: 1px solid rgba(255, 215, 0, 0.15);
             border-radius: 20px;
-            padding: 1.6rem 1.4rem;
+            padding: 1.5rem 1.3rem;
             width: 100%;
             text-align: center;
             backdrop-filter: blur(5px);
@@ -266,16 +429,16 @@
             transform: translateZ(35px);
         }
         .greeting-intro {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 700;
             color: var(--gold);
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.5rem;
             text-shadow: 0 0 10px rgba(255, 226, 89, 0.3);
         }
         .greeting-body {
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             color: #f3e8f8;
-            line-height: 2.2;
+            line-height: 2.1;
             font-weight: 500;
         }
         .greeting-body .highlight {
@@ -289,19 +452,19 @@
             text-shadow: 0 0 15px rgba(255, 226, 89, 0.4);
         }
         .separator-line {
-            width: 80px;
+            width: 70px;
             height: 1px;
             background: linear-gradient(90deg, transparent, var(--gold), transparent);
-            margin: 1.2rem auto;
+            margin: 1.1rem auto;
         }
         .greeting-outro {
-            font-size: 1.05rem;
+            font-size: 1rem;
             font-weight: 600;
             color: #ff80a3;
-            margin-top: 0.5rem;
+            margin-top: 0.4rem;
         }
         .card-author {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             color: rgba(255, 215, 0, 0.7);
             margin-top: 1.2rem;
             letter-spacing: 1.2px;
@@ -381,38 +544,46 @@
         }
 
         /* Responsive adjustments */
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
+            body {
+                overflow-y: auto; /* Fallback */
+            }
+            .landing-scroll-wrap {
+                padding-top: 2rem;
+                gap: 4rem;
+            }
+            .hero-row {
+                flex-direction: column;
+                gap: 3rem;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .logo-text {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
             .card-3d {
                 padding: 1.8rem 1.2rem;
-                min-height: 520px;
-                max-width: 90%;
+                min-height: 500px;
             }
             .card-title {
-                font-size: 1.7rem;
-            }
-            .greeting-intro {
-                font-size: 1.15rem;
+                font-size: 1.6rem;
             }
             .greeting-body {
                 font-size: 0.95rem;
-                line-height: 2.0;
-            }
-            .crescent-container {
-                height: 90px;
-                margin-bottom: 0.8rem;
-            }
-            .crescent-svg {
-                width: 80px;
-                height: 80px;
-            }
-            .glowing-btn {
-                padding: 1rem 2.2rem;
-                font-size: 1.2rem;
+                line-height: 1.9;
             }
         }
 
         /* Webkit scrollbar customized */
-        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #080010; }
         ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
     </style>
@@ -422,83 +593,121 @@
 <!-- Audio element playing our looping track -->
 <audio id="bg-music" src="videoplayback.webm" loop></audio>
 
-<!-- ===== STAGE 1: HEART DRAWING ===== -->
+<!-- ===== STAGE 1: NESTED HEART DRAWING ===== -->
 <div id="heart-stage">
     <canvas id="heart-canvas"></canvas>
     <!-- Hidden until drawing completes -->
     <button id="enter-btn" class="glowing-btn">اضغطي على القلب</button>
 </div>
 
-<!-- ===== STAGE 2: 3D GREETING CARD ===== -->
+<!-- ===== STAGE 2: 3D SCROLLING GREETING LANDING PAGE ===== -->
 <div id="greeting-page">
     <canvas id="bg-canvas"></canvas>
     <div class="floating-elements" id="fe-container"></div>
+    <div class="sheep-pasture" id="sheep-pasture"></div>
 
-    <div class="card-container">
-        <!-- 3D Tilting Card -->
-        <div class="card-3d">
-            <!-- Glossy shine reflection -->
-            <div class="card-shine"></div>
+    <!-- Scrolling content -->
+    <div class="landing-scroll-wrap">
+        
+        <!-- Header -->
+        <header class="landing-header">
+            <h1 class="logo-text">عيد مبارك سعيد ✨</h1>
+        </header>
+
+        <!-- Section 1: Hero Banner & Card -->
+        <section class="hero-row">
+            <!-- Left: Romantic couple illustration -->
+            <div class="hero-left">
+                <div class="img-frame">
+                    <img src="romantic_couple_stars.png" alt="حب تحت النجوم">
+                    <div class="img-caption">معاً تحت ضوء القمر والنجوم الساطعة ❤️</div>
+                </div>
+            </div>
             
-            <!-- Music Control -->
-            <div class="music-toggle" id="music-btn" title="تشغيل / كتم الصوت">
-                <div class="music-icon-wrap">
-                    <span class="music-icon">🔇</span>
-                    <div class="music-wave-bar bar-1"></div>
-                    <div class="music-wave-bar bar-2"></div>
-                    <div class="music-wave-bar bar-3"></div>
+            <!-- Right: 3D Tilting Greeting Card -->
+            <div class="hero-right">
+                <div class="card-container">
+                    <div class="card-3d">
+                        <div class="card-shine"></div>
+                        
+                        <!-- Music Control -->
+                        <div class="music-toggle" id="music-btn" title="تشغيل / كتم الصوت">
+                            <div class="music-icon-wrap">
+                                <span class="music-icon">🔇</span>
+                                <div class="music-wave-bar bar-1"></div>
+                                <div class="music-wave-bar bar-2"></div>
+                                <div class="music-wave-bar bar-3"></div>
+                            </div>
+                        </div>
+
+                        <div class="card-content-wrap">
+                            <div class="crescent-container float-layer-3">
+                                <svg class="crescent-svg" viewBox="0 0 100 100">
+                                    <defs>
+                                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#ffe259" />
+                                            <stop offset="35%" stop-color="#ffa751" />
+                                            <stop offset="70%" stop-color="#ffc837" />
+                                            <stop offset="100%" stop-color="#ffe259" />
+                                        </linearGradient>
+                                        <filter id="crescentGlow">
+                                            <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                                            <feMerge>
+                                                <feMergeNode in="blur"/>
+                                                <feMergeNode in="SourceGraphic"/>
+                                            </feMerge>
+                                        </filter>
+                                    </defs>
+                                    <path d="M50 15 A35 35 0 1 0 85 50 A28 28 0 1 1 50 15 Z" fill="url(#goldGrad)" filter="url(#crescentGlow)" />
+                                    <polygon points="72,25 75,32 82,32 77,37 79,44 72,40 65,44 67,37 62,32 69,32" fill="#fff" filter="url(#crescentGlow)" class="star-pulse" />
+                                </svg>
+                            </div>
+
+                            <h2 class="card-title float-layer-2">كل عام وأنتِ بقلبي ❤️</h2>
+
+                            <div class="card-message float-layer-1">
+                                <p class="greeting-intro">إلى حبيبتي ونبض حياتي ✨</p>
+                                <div class="separator-line"></div>
+                                <p class="greeting-body">
+                                    في هذا اليوم السعيد، أهنئكِ بقدوم <span class="gold-span">العيد المبارك</span>.<br>
+                                    أنتِ عيدي الأجمل، ووجودكِ معي يملأ دنيتي فرحاً وسعادة.<br>
+                                    تقبل الله منا ومنكِ صالح الأعمال، وأعاده عليكِ بالخير واليمن والبركات.<br>
+                                    <span class="highlight">أحبكِ جداً وكل عيد وأنتِ معي 💌</span>
+                                </p>
+                                <div class="separator-line"></div>
+                                <div class="greeting-outro">مع كل حبي ووفائي ❤️</div>
+                                <div class="card-author">Web by Eng. Muhammad Taha</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Card Content Layers -->
-            <div class="card-content-wrap">
-                <!-- Rotating Golden Crescent Moon & Star -->
-                <div class="crescent-container float-layer-3">
-                    <svg class="crescent-svg" viewBox="0 0 100 100">
-                        <defs>
-                            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#ffe259" />
-                                <stop offset="35%" stop-color="#ffa751" />
-                                <stop offset="70%" stop-color="#ffc837" />
-                                <stop offset="100%" stop-color="#ffe259" />
-                            </linearGradient>
-                            <filter id="crescentGlow">
-                                <feGaussianBlur stdDeviation="3.5" result="blur"/>
-                                <feMerge>
-                                    <feMergeNode in="blur"/>
-                                    <feMergeNode in="SourceGraphic"/>
-                                </feMerge>
-                            </filter>
-                        </defs>
-                        <!-- Perfect Crescent Path -->
-                        <path d="M50 15 A35 35 0 1 0 85 50 A28 28 0 1 1 50 15 Z" fill="url(#goldGrad)" filter="url(#crescentGlow)" />
-                        <!-- Star SVG -->
-                        <polygon points="72,25 75,32 82,32 77,37 79,44 72,40 65,44 67,37 62,32 69,32" fill="#fff" filter="url(#crescentGlow)" class="star-pulse" />
-                    </svg>
+        <!-- Section 2: Eid Gallery Grid -->
+        <section class="gallery-section">
+            <h2 class="section-title">تهنئة خاصة لأغلى الناس ✨</h2>
+            
+            <div class="gallery-grid">
+                <!-- Frame 1: Calligraphy -->
+                <div class="img-frame">
+                    <img src="eid_greeting_gold.png" alt="عيد مبارك">
+                    <div class="img-caption">تقبل الله طاعاتكم وعساكم من عواده 🌸</div>
                 </div>
-
-                <h1 class="card-title float-layer-2">كل عام وأنتِ بقلبي ❤️</h1>
-
-                <div class="card-message float-layer-1">
-                    <p class="greeting-intro">إلى حبيبتي ونبض حياتي ✨</p>
-                    <div class="separator-line"></div>
-                    <p class="greeting-body">
-                        في هذا اليوم السعيد، أهنئكِ بقدوم <span class="gold-span">العيد المبارك</span>.<br>
-                        أنتِ عيدي الأجمل، ووجودكِ معي يملأ دنيتي فرحاً وسعادة.<br>
-                        تقبل الله منا ومنكِ صالح الأعمال، وأعاده عليكِ بالخير واليمن والبركات.<br>
-                        <span class="highlight">أحبكِ جداً وكل عيد وأنتِ معي 💌</span>
-                    </p>
-                    <div class="separator-line"></div>
-                    <div class="greeting-outro">مع كل حبي ووفائي ❤️</div>
-                    <div class="card-author">Web by Eng. Muhammad Taha</div>
+                
+                <!-- Frame 2: Cute Sheep -->
+                <div class="img-frame">
+                    <img src="eid_cute_sheep.png" alt="خروف العيد">
+                    <div class="img-caption">كل عيد وأنتِ الفرحة التي تزين سنيني 🐑💖</div>
                 </div>
             </div>
-        </div>
+        </section>
+
     </div>
 </div>
 
 <script>
-/* ================= STAGE 1: FIERY HEART DRAWING ================= */
+/* ================= STAGE 1: LINE-BY-LINE NESTED HEART ================= */
 const canvas = document.getElementById('heart-canvas');
 const ctx = canvas.getContext('2d');
 let W, H, CX, CY;
@@ -521,8 +730,8 @@ function heartPoint(t, scale) {
     };
 }
 
-// Generate points for the heart outline
-function generateHeartPoints(scale, steps = 360) {
+// Generate points for one heart outline
+function generateHeartPoints(scale, steps = 300) {
     const points = [];
     for (let i = 0; i <= steps; i++) {
         const t = (i / steps) * Math.PI * 2;
@@ -531,153 +740,96 @@ function generateHeartPoints(scale, steps = 360) {
     return points;
 }
 
-// Fire Particle representation
-class FireParticle {
-    constructor(x, y, isSpark = false) {
-        this.x = x;
-        this.y = y;
-        this.isSpark = isSpark;
-        
-        if (isSpark) {
-            this.size = 1 + Math.random() * 2.5;
-            this.speedY = -(2 + Math.random() * 3.5);
-            this.speedX = (Math.random() - 0.5) * 5;
-            this.life = 0.3 + Math.random() * 0.4;
-            this.decay = 0.02 + Math.random() * 0.03;
-            // Spontaneous bright sparks (golden/white-orange)
-            const g = 180 + Math.floor(Math.random() * 75);
-            this.color = `rgb(255, ${g}, 50)`;
-        } else {
-            this.size = 3 + Math.random() * 6;
-            this.speedY = -(0.7 + Math.random() * 1.5);
-            this.speedX = (Math.random() - 0.5) * 1.4;
-            this.life = 0.5 + Math.random() * 0.6;
-            this.decay = 0.01 + Math.random() * 0.015;
-            
-            // Random flame color palette
-            const rand = Math.random();
-            if (rand > 0.6) {
-                this.color = 'rgb(255, 200, 50)';  // Bright gold
-            } else if (rand > 0.2) {
-                this.color = 'rgb(255, 100, 20)';  // Burning orange
-            } else {
-                this.color = 'rgb(240, 40, 10)';   // Flame red
-            }
-        }
-        
-        this.alpha = 1;
-    }
-    
-    update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-        this.alpha -= this.decay;
-        if (!this.isSpark) {
-            this.size = Math.max(0.1, this.size - 0.07);
-        }
-    }
-    
-    draw(c) {
-        if (this.alpha <= 0) return;
-        c.save();
-        c.globalAlpha = this.alpha;
-        c.globalCompositeOperation = 'screen';
-        c.fillStyle = this.color;
-        
-        if (!this.isSpark) {
-            c.shadowBlur = this.size * 2.5;
-            c.shadowColor = 'rgb(255, 60, 0)';
-        }
-        
-        c.beginPath();
-        c.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        c.fill();
-        c.restore();
-    }
+const numHearts = 25;                  // Number of nested hearts
+const maxScale = Math.min(W, H) / 42;  // Max size
+const scaleStep = maxScale / numHearts; 
+const pointsPerHeart = 400;            // Resolution
+const drawSpeed = 15;                  // Accelerated drawing speed
+
+const allHearts = [];
+for (let h = 0; h < numHearts; h++) {
+    const scale = (h + 1) * scaleStep;
+    allHearts.push({
+        points: generateHeartPoints(scale, pointsPerHeart),
+        scale: scale,
+        color: `hsl(${350 + h * 1.5}, 90%, ${55 + h * 1.5}%)`,
+        progress: 0,
+        done: false
+    });
 }
 
-// Variables for fire heart drawing
-const scale = Math.min(W, H) / 44; 
-const pointsPerHeart = 360;
-const heartPoints = generateHeartPoints(scale, pointsPerHeart);
-let progress = 0;
-const drawSpeed = 4; // ignition speed per frame
-let fireParticles = [];
+let currentHeart = 0;
 let animDone = false;
 
 function draw() {
     if (animDone) return;
 
-    // Faint trails to look like smoke and heat glow
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.15)';
+    // Clear with pure black (perfectly smooth, no filter lags)
+    ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, W, H);
 
-    // Update and render active particles
-    fireParticles.forEach((p, idx) => {
-        p.update();
-        p.draw(ctx);
-        if (p.alpha <= 0 || p.size <= 0.1) {
-            fireParticles.splice(idx, 1);
-        }
-    });
+    // Render nested lines
+    for (let h = 0; h <= currentHeart && h < numHearts; h++) {
+        const heart = allHearts[h];
+        const pts = heart.points;
+        let drawCount = (h < currentHeart) ? pts.length : Math.min(pts.length, heart.progress);
 
-    // Advance drawing progress
-    if (progress < pointsPerHeart) {
-        progress += drawSpeed;
-        if (progress > pointsPerHeart) progress = pointsPerHeart;
-        
-        // Spawn active ignition sparks at the drawing tip
-        const currentPt = heartPoints[Math.floor(progress) - 1] || heartPoints[0];
-        for (let i = 0; i < 15; i++) {
-            fireParticles.push(new FireParticle(currentPt.x, currentPt.y, true));
-        }
-    }
+        if (drawCount < 2) continue;
 
-    // Spawn continuous fire particles along the ALREADY drawn path
-    if (progress > 0) {
-        // Spawn intensity adapts to progress length
-        const spawnDensity = Math.ceil(progress / 12);
-        for (let i = 0; i < spawnDensity; i++) {
-            const idx = Math.floor(Math.random() * progress);
-            const pt = heartPoints[idx];
-            if (pt) {
-                // Add slight dispersion offset
-                const dx = (Math.random() - 0.5) * 8;
-                const dy = (Math.random() - 0.5) * 8;
-                fireParticles.push(new FireParticle(pt.x + dx, pt.y + dy, false));
-            }
-        }
-    }
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
 
-    // Draw the glowing molten heart core line
-    if (progress > 1) {
-        ctx.save();
-        ctx.globalCompositeOperation = 'screen';
-        ctx.shadowBlur = 15;
-        ctx.shadowColor = 'rgb(255, 60, 0)';
-        ctx.strokeStyle = 'rgba(255, 210, 80, 0.75)'; // Molten gold look
-        ctx.lineWidth = 3.5;
+        for (let i = 1; i < drawCount; i++) {
+            const p0 = pts[i - 1];
+            const p1 = pts[i];
+            const midX = (p0.x + p1.x) / 2;
+            const midY = (p0.y + p1.y) / 2;
+            ctx.quadraticCurveTo(p0.x, p0.y, midX, midY);
+        }
+
+        if (drawCount >= pts.length) {
+            ctx.lineTo(pts[0].x, pts[0].y);
+        }
+
+        ctx.strokeStyle = heart.color;
+        ctx.lineWidth = 1.5;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.beginPath();
-        ctx.moveTo(heartPoints[0].x, heartPoints[0].y);
-        for (let i = 1; i < progress; i++) {
-            ctx.lineTo(heartPoints[i].x, heartPoints[i].y);
-        }
-        // Connect if drawing is finished
-        if (progress >= pointsPerHeart) {
-            ctx.closePath();
-        }
         ctx.stroke();
-        ctx.restore();
+
+        // Tip glowing head
+        if (h === currentHeart && drawCount > 1 && drawCount < pts.length) {
+            const tip = pts[drawCount - 1];
+            ctx.beginPath();
+            ctx.arc(tip.x, tip.y, 4, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 200, 200, 0.9)';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(tip.x, tip.y, 10, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 100, 100, 0.3)';
+            ctx.fill();
+        }
     }
 
-    // When complete, trigger enter button fade-in
-    if (progress >= pointsPerHeart) {
-        const btn = document.getElementById('enter-btn');
-        if (!btn.classList.contains('show')) {
-            btn.classList.add('show');
+    // Advance drawing
+    if (currentHeart < numHearts) {
+        allHearts[currentHeart].progress += drawSpeed;
+
+        if (allHearts[currentHeart].progress >= allHearts[currentHeart].points.length) {
+            allHearts[currentHeart].done = true;
+            currentHeart++;
         }
+    }
+
+    // Show button once drawing completes
+    if (currentHeart >= numHearts) {
+        animDone = true;
+        const btn = document.getElementById('enter-btn');
+        setTimeout(() => {
+            btn.classList.add('show');
+        }, 300);
+        return;
     }
 
     requestAnimationFrame(draw);
@@ -688,31 +840,35 @@ draw();
 /* ================= BACKGROUND AUDIO & ACTION ================= */
 const bgMusic = document.getElementById('bg-music');
 const enterBtn = document.getElementById('enter-btn');
+let bgAnimStarted = false;
 
 function playMusic() {
     bgMusic.play().then(() => {
         document.getElementById('music-btn').classList.remove('muted');
     }).catch(err => {
-        console.log("Autoplay restricted or sound failed: ", err);
+        console.log("Autoplay restricted: ", err);
     });
 }
 
 // Transition into Stage 2 upon clicking button
 enterBtn.addEventListener('click', () => {
-    animDone = true; // Stop fiery heart drawing loop
+    animDone = true; // Stop Stage 1 drawing loop
     playMusic();
     document.getElementById('heart-stage').classList.add('hidden');
     document.getElementById('greeting-page').classList.add('visible');
     
-    // Initialize effects once greeting page is visible
-    initBgEffects();
-    startGreetingEffects();
+    // Initialize scrolling landing page animations
+    if (!bgAnimStarted) {
+        bgAnimStarted = true;
+        initBgEffects();
+        startGreetingEffects();
+        startEidElements();
+    }
 });
 
-// Extra listener to ensure play triggers on any fallback touch/click inside greeting stage
+// Fallback user interaction audio trigger
 window.addEventListener('click', (e) => {
     if (document.getElementById('greeting-page').classList.contains('visible') && bgMusic.paused) {
-        // Exclude music toggle clicks from this generic trigger
         if (!e.target.closest('#music-btn')) {
             playMusic();
         }
@@ -740,7 +896,7 @@ musicBtn.addEventListener('click', (e) => {
     }
 });
 
-/* ================= BACKGROUND STAR FIELD ENGINE ================= */
+/* ================= BACKGROUND STAR FIELD ENGINE (LAG-FREE) ================= */
 const bgCanvas = document.getElementById('bg-canvas');
 const bgCtx = bgCanvas.getContext('2d');
 let stars = [];
@@ -778,6 +934,7 @@ class Star {
     }
 }
 
+// Optimized Sparkle with double-drawn HSL glows instead of shadowBlur filter
 class Sparkle {
     constructor() {
         this.x = Math.random() * bgW;
@@ -787,7 +944,7 @@ class Sparkle {
         this.speedX = (Math.random() - 0.5) * 0.4;
         this.alpha = 0.4 + Math.random() * 0.6;
         this.decay = 0.0015 + Math.random() * 0.0035;
-        this.color = `hsl(${35 + Math.random() * 20}, 100%, ${65 + Math.random() * 10}%)`; // luxury golds
+        this.hue = 35 + Math.floor(Math.random() * 20); // Gold tone
     }
     update() {
         this.y += this.speedY;
@@ -795,14 +952,21 @@ class Sparkle {
         this.alpha -= this.decay;
     }
     draw() {
+        if (this.alpha <= 0) return;
         bgCtx.save();
-        bgCtx.globalAlpha = this.alpha;
-        bgCtx.shadowBlur = 8;
-        bgCtx.shadowColor = this.color;
-        bgCtx.fillStyle = this.color;
+        
+        // Faint outer glow ring
+        bgCtx.fillStyle = `hsla(${this.hue}, 100%, 70%, ${this.alpha * 0.25})`;
+        bgCtx.beginPath();
+        bgCtx.arc(this.x, this.y, this.size * 2.2, 0, Math.PI * 2);
+        bgCtx.fill();
+        
+        // Solid core
+        bgCtx.fillStyle = `hsla(${this.hue}, 100%, 70%, ${this.alpha})`;
         bgCtx.beginPath();
         bgCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         bgCtx.fill();
+        
         bgCtx.restore();
     }
 }
@@ -853,7 +1017,7 @@ function initBgEffects() {
     window.addEventListener('resize', resizeBg);
     
     stars = [];
-    for (let i = 0; i < 120; i++) {
+    for (let i = 0; i < 90; i++) { 
         stars.push(new Star());
     }
     
@@ -862,7 +1026,6 @@ function initBgEffects() {
 }
 
 function animateBg() {
-    // Clear with dark purple space ambient trail
     bgCtx.fillStyle = 'rgba(8, 0, 18, 0.2)';
     bgCtx.fillRect(0, 0, bgW, bgH);
     
@@ -871,7 +1034,7 @@ function animateBg() {
         s.draw();
     });
     
-    if (sparkles.length < 100 && Math.random() < 0.25) {
+    if (sparkles.length < 50 && Math.random() < 0.2) { 
         sparkles.push(new Sparkle());
     }
     
@@ -888,7 +1051,7 @@ function animateBg() {
         s.draw();
     });
     
-    if (Math.random() < 0.004) {
+    if (Math.random() < 0.003) {
         shootingStars.forEach(s => {
             if (s.alpha <= 0) s.reset();
         });
@@ -897,18 +1060,17 @@ function animateBg() {
     requestAnimationFrame(animateBg);
 }
 
-/* ================= 3D CARD INTERACTION ENGINE ================= */
+/* ================= 3D CARD TILT INTERACTION ================= */
 const card = document.querySelector('.card-3d');
 const container = document.querySelector('.card-container');
 const shine = document.querySelector('.card-shine');
 
 function handleTilt(x, y, width, height) {
-    // Math to get tilt bounds between -16deg and 16deg
-    const rotateX = ((y / height) - 0.5) * -32;
-    const rotateY = ((x / width) - 0.5) * 32;
+    const rotateX = ((y / height) - 0.5) * -30;
+    const rotateY = ((x / width) - 0.5) * 30;
     
     card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-    shine.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255, 255, 255, 0.16) 0%, transparent 75%)`;
+    shine.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255, 255, 255, 0.15) 0%, transparent 75%)`;
 }
 
 container.addEventListener('mousemove', (e) => {
@@ -923,7 +1085,6 @@ container.addEventListener('mouseleave', () => {
     shine.style.background = 'none';
 });
 
-// Mobile gyroscope and touch friendly
 container.addEventListener('touchmove', (e) => {
     if (e.touches.length > 0) {
         const touch = e.touches[0];
@@ -947,14 +1108,14 @@ function startGreetingEffects() {
     const items = ['❤️', '💖', '💕', '🌙', '⭐', '💛', '💝', '🌸', '✨'];
     
     // Initial blast
-    for (let i = 0; i < 30; i++) {
+    for (let i = 0; i < 20; i++) {
         spawnFloatingItem(items, feContainer, true);
     }
     
     // Continuous flow
     setInterval(() => {
         spawnFloatingItem(items, feContainer, false);
-    }, 850);
+    }, 1200);
 }
 
 function spawnFloatingItem(items, container, initial) {
@@ -965,20 +1126,15 @@ function spawnFloatingItem(items, container, initial) {
     item.innerHTML = randomGlyph;
     
     item.style.left = Math.random() * 100 + '%';
-    item.style.fontSize = (1 + Math.random() * 1.8) + 'rem';
+    item.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
     
-    const duration = 6 + Math.random() * 10;
+    const duration = 7 + Math.random() * 8;
     item.style.animationDuration = duration + 's';
     
-    // If it's an initial blast, randomize Y start coordinate to populate the viewport
     if (initial) {
-        const startY = Math.random() * 90; // offset
         item.style.animationDelay = `-${Math.random() * duration}s`;
-    } else {
-        item.style.animationDelay = '0s';
     }
     
-    // Apply elegant text shadow highlights based on item type
     if (['🌙', '⭐', '💛', '✨'].includes(randomGlyph)) {
         item.style.color = 'var(--gold)';
         item.style.textShadow = '0 0 10px rgba(255, 226, 89, 0.7)';
@@ -989,10 +1145,73 @@ function spawnFloatingItem(items, container, initial) {
     
     container.appendChild(item);
     
-    // Remove element once animation ends to prevent memory build-up
     setTimeout(() => {
         item.remove();
     }, duration * 1000);
+}
+
+/* ================= DYNAMIC 3D MONEY & WALKING SHEEP ================= */
+function startEidElements() {
+    // Spawn money bills
+    setInterval(spawnMoney, 1500);
+    // Spawn initial sheep
+    spawnSheep();
+    // Spawn more walking sheep periodically
+    setInterval(spawnSheep, 5000);
+}
+
+function spawnMoney() {
+    const container = document.getElementById('fe-container');
+    const bill = document.createElement('div');
+    bill.className = 'money-bill';
+    bill.innerHTML = Math.random() > 0.5 ? '💵' : '💸';
+    bill.style.left = Math.random() * 100 + '%';
+    bill.style.fontSize = (1.5 + Math.random() * 1.6) + 'rem';
+    
+    // Set custom sideways drift using CSS variable
+    const drift = (Math.random() - 0.5) * 180 + 'px';
+    bill.style.setProperty('--drift', drift);
+    
+    const duration = 6 + Math.random() * 5;
+    bill.style.animationDuration = duration + 's';
+    
+    container.appendChild(bill);
+    setTimeout(() => {
+        bill.remove();
+    }, duration * 1000);
+}
+
+function spawnSheep() {
+    const pasture = document.getElementById('sheep-pasture');
+    const sheep = document.createElement('div');
+    sheep.className = 'sheep';
+    
+    const waddler = document.createElement('div');
+    waddler.className = 'sheep-waddler';
+    waddler.innerHTML = '🐑';
+    
+    sheep.appendChild(waddler);
+    
+    // Random sizes (small lambs and big sheep)
+    const scale = 0.7 + Math.random() * 0.6;
+    sheep.style.fontSize = (2.2 * scale) + 'rem';
+    
+    // Random height levels to simulate depth
+    sheep.style.bottom = Math.floor(Math.random() * 20) + 'px';
+    
+    // Set walking duration
+    const walkDuration = 14 + Math.random() * 8; // 14s to 22s
+    sheep.style.animation = `walkAcross ${walkDuration}s linear forwards`;
+    
+    // Waddling leg motion
+    const waddleDuration = 0.4 + Math.random() * 0.3; // waddle speed
+    waddler.style.animation = `walkBob ${waddleDuration}s ease-in-out infinite alternate`;
+    
+    pasture.appendChild(sheep);
+    
+    setTimeout(() => {
+        sheep.remove();
+    }, walkDuration * 1000);
 }
 </script>
 </body>
