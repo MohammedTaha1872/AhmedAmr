@@ -41,7 +41,13 @@
             opacity: 0; visibility: hidden; pointer-events: none;
         }
         #heart-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             display: block;
+            z-index: 1;
         }
 
         /* Center glowing transition button */
@@ -49,17 +55,18 @@
             position: absolute;
             top: 50%;
             left: 50%;
-            transform: translate(-50%, -50%) scale(0.9);
-            padding: 0.5rem 1.2rem;
-            font-size: 0.9rem;
+            right: auto;
+            transform: translate(-50%, -50%) scale(0.7);
+            padding: 0.3rem 0.8rem;
+            font-size: 0.7rem;
             font-family: 'Cairo', sans-serif;
             font-weight: 700;
             color: #fff;
             background: linear-gradient(135deg, var(--primary), #ff0055);
-            border: 1.5px solid rgba(255, 226, 89, 0.7);
-            border-radius: 50px;
+            border: 1px solid rgba(255, 226, 89, 0.7);
+            border-radius: 30px;
             cursor: pointer;
-            box-shadow: 0 0 15px rgba(255, 51, 102, 0.4), 0 0 25px rgba(255, 226, 89, 0.2);
+            box-shadow: 0 0 10px rgba(255, 51, 102, 0.4), 0 0 15px rgba(255, 226, 89, 0.2);
             transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             z-index: 110;
             opacity: 0;
@@ -70,23 +77,23 @@
         .glowing-btn.show {
             opacity: 1;
             visibility: visible;
-            transform: translate(-50%, -50%) scale(1);
+            transform: translate(-50%, -50%) scale(0.7);
             animation: buttonPulse 2.5s infinite alternate;
         }
         @keyframes buttonPulse {
             0% {
-                box-shadow: 0 0 20px rgba(255, 51, 102, 0.4), 0 0 10px rgba(255, 226, 89, 0.2);
-                transform: translate(-50%, -50%) scale(1);
+                box-shadow: 0 0 15px rgba(255, 51, 102, 0.4), 0 0 8px rgba(255, 226, 89, 0.2);
+                transform: translate(-50%, -50%) scale(0.7);
             }
             100% {
-                box-shadow: 0 0 40px rgba(255, 51, 102, 0.8), 0 0 30px rgba(255, 226, 89, 0.6), 0 0 50px rgba(255, 51, 102, 0.4);
-                transform: translate(-50%, -50%) scale(1.06);
+                box-shadow: 0 0 30px rgba(255, 51, 102, 0.7), 0 0 20px rgba(255, 226, 89, 0.5);
+                transform: translate(-50%, -50%) scale(0.74);
             }
         }
         .glowing-btn:hover {
             background: linear-gradient(135deg, #ff0055, var(--primary));
             border-color: #fff;
-            transform: translate(-50%, -50%) scale(1.12);
+            transform: translate(-50%, -50%) scale(0.78);
         }
 
         /* ===== STAGE 2: 3D GREETING LANDING PAGE ===== */
@@ -707,7 +714,7 @@
 </div>
 
 <script>
-/* ================= STAGE 1: LINE-BY-LINE NESTED HEART ================= */
+/* ================= STAGE 1: LINE-BY-LINE NESTED HEART (BIG-TO-SMALL & DOTTED) ================= */
 const canvas = document.getElementById('heart-canvas');
 const ctx = canvas.getContext('2d');
 let W, H, CX, CY;
@@ -740,19 +747,55 @@ function generateHeartPoints(scale, steps = 300) {
     return points;
 }
 
+// Falling Star representation for drawing stage background
+class DrawingStageStar {
+    constructor() {
+        this.x = Math.random() * W;
+        this.y = Math.random() * H;
+        this.size = 0.8 + Math.random() * 1.5;
+        this.speedY = 0.8 + Math.random() * 1.8;
+        this.alpha = 0.2 + Math.random() * 0.5;
+    }
+    update() {
+        this.y += this.speedY;
+        if (this.y > H) {
+            this.y = -10;
+            this.x = Math.random() * W;
+        }
+    }
+    draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    }
+}
+
 const numHearts = 25;                  // Number of nested hearts
 const maxScale = Math.min(W, H) / 42;  // Max size
 const scaleStep = maxScale / numHearts; 
 const pointsPerHeart = 400;            // Resolution
 const drawSpeed = 15;                  // Accelerated drawing speed
 
+// Initialize Stage 1 falling background stars
+const drawingStars = [];
+for (let i = 0; i < 70; i++) {
+    drawingStars.push(new DrawingStageStar());
+}
+
+// Pre-generate hearts from LARGEST (outside) to SMALLEST (inside)
 const allHearts = [];
-for (let h = 0; h < numHearts; h++) {
+for (let h = numHearts - 1; h >= 0; h--) {
     const scale = (h + 1) * scaleStep;
+    // HSL gradient: Cyan (200) for outer large hearts down to Yellow (60) for inner small hearts
+    const color = `hsl(${60 + (h / numHearts) * 140}, 90%, 65%)`;
     allHearts.push({
         points: generateHeartPoints(scale, pointsPerHeart),
         scale: scale,
-        color: `hsl(${350 + h * 1.5}, 90%, ${55 + h * 1.5}%)`,
+        color: color,
         progress: 0,
         done: false
     });
@@ -764,11 +807,16 @@ let animDone = false;
 function draw() {
     if (animDone) return;
 
-    // Clear with pure black (perfectly smooth, no filter lags)
-    ctx.fillStyle = '#000';
+    // Draw background color and update/draw Stage 1 stars
+    ctx.fillStyle = '#080010';
     ctx.fillRect(0, 0, W, H);
+    
+    drawingStars.forEach(s => {
+        s.update();
+        s.draw();
+    });
 
-    // Render nested lines
+    // Render nested lines in a dotted/pixelated format
     for (let h = 0; h <= currentHeart && h < numHearts; h++) {
         const heart = allHearts[h];
         const pts = heart.points;
@@ -776,43 +824,24 @@ function draw() {
 
         if (drawCount < 2) continue;
 
-        ctx.beginPath();
-        ctx.moveTo(pts[0].x, pts[0].y);
-
-        for (let i = 1; i < drawCount; i++) {
-            const p0 = pts[i - 1];
-            const p1 = pts[i];
-            const midX = (p0.x + p1.x) / 2;
-            const midY = (p0.y + p1.y) / 2;
-            ctx.quadraticCurveTo(p0.x, p0.y, midX, midY);
+        ctx.fillStyle = heart.color;
+        // Draw dots along the heart path
+        for (let i = 0; i < drawCount; i += 2) {
+            const p = pts[i];
+            ctx.fillRect(p.x - 1, p.y - 1, 2, 2); // 2x2 dot
         }
 
-        if (drawCount >= pts.length) {
-            ctx.lineTo(pts[0].x, pts[0].y);
-        }
-
-        ctx.strokeStyle = heart.color;
-        ctx.lineWidth = 1.5;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.stroke();
-
-        // Tip glowing head
+        // Active drawing head tip
         if (h === currentHeart && drawCount > 1 && drawCount < pts.length) {
             const tip = pts[drawCount - 1];
             ctx.beginPath();
             ctx.arc(tip.x, tip.y, 4, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255, 200, 200, 0.9)';
-            ctx.fill();
-
-            ctx.beginPath();
-            ctx.arc(tip.x, tip.y, 10, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255, 100, 100, 0.3)';
+            ctx.fillStyle = '#fff';
             ctx.fill();
         }
     }
 
-    // Advance drawing
+    // Advance drawing progress
     if (currentHeart < numHearts) {
         allHearts[currentHeart].progress += drawSpeed;
 
