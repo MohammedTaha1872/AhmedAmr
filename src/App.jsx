@@ -75,27 +75,27 @@ function getAppConfig() {
 
 // Word-by-word typewriter effect for perfect Arabic character rendering
 function typeWriter(element, text, speed, callback) {
-    const words = text.split(" ");
-    let idx = 0;
-    let timeoutId = null;
+  const words = text.split(" ");
+  let idx = 0;
+  let timeoutId = null;
 
-    element.textContent = "";
+  element.textContent = "";
 
-    function type() {
-        if (idx < words.length) {
-            element.textContent += words[idx] + " ";
-            idx++;
-            timeoutId = setTimeout(type, speed);
-        } else if (callback) {
-            callback();
-        }
+  function type() {
+    if (idx < words.length) {
+      element.textContent += words[idx] + " ";
+      idx++;
+      timeoutId = setTimeout(type, speed);
+    } else if (callback) {
+      callback();
     }
+  }
 
-    type();
+  type();
 
-    return () => {
-        if (timeoutId) clearTimeout(timeoutId);
-    };
+  return () => {
+    if (timeoutId) clearTimeout(timeoutId);
+  };
 }
 
 export default function App() {
@@ -171,7 +171,7 @@ export default function App() {
         idx++;
       } else {
         clearInterval(typingInterval);
-        
+
         // Wait 800ms, then show name and start progress bar fill
         setTimeout(() => {
           setIntroText('');
@@ -183,7 +183,7 @@ export default function App() {
             setStage('greeting');
             // Remove scroll lock
             document.body.classList.remove('scroll-locked');
-            
+
             // Attempt autoplay music (browsers require interaction sometimes)
             playMusic();
           }, 2500);
@@ -213,7 +213,7 @@ export default function App() {
   const toggleMusic = (e) => {
     if (e) e.stopPropagation();
     if (!audioRef.current) return;
-    
+
     if (audioRef.current.paused) {
       audioRef.current.play().then(() => setIsMuted(false));
     } else {
@@ -243,21 +243,21 @@ export default function App() {
         sparkle.className = 'cursor-sparkle';
         sparkle.style.left = e.clientX + 'px';
         sparkle.style.top = e.clientY + 'px';
-        
+
         const size = 4 + Math.random() * 7;
         sparkle.style.width = size + 'px';
         sparkle.style.height = size + 'px';
-        
+
         const rotation = Math.random() * 360;
         sparkle.style.transform = `translate(-50%, -50%) rotate(${rotation}deg)`;
-        
+
         document.body.appendChild(sparkle);
-        
+
         setTimeout(() => {
           sparkle.style.transform = `translate(-50%, -50%) translateY(${18 + Math.random() * 15}px) scale(0)`;
           sparkle.style.opacity = '0';
         }, 50);
-        
+
         setTimeout(() => {
           sparkle.remove();
         }, 750);
@@ -295,31 +295,31 @@ export default function App() {
       const h = window.innerHeight;
       const x = e.clientX;
       const y = e.clientY;
-      
+
       let clickedCorner = null;
       if (x < 60 && y < 60) clickedCorner = "TL";
       else if (x > w - 60 && y < 60) clickedCorner = "TR";
       else if (x > w - 60 && y > h - 60) clickedCorner = "BR";
       else if (x < 60 && y > h - 60) clickedCorner = "BL";
-      
+
       if (clickedCorner) {
         cornerSequenceRef.current.push(clickedCorner);
         if (cornerSequenceRef.current.length > 4) {
           cornerSequenceRef.current.shift();
         }
-        
+
         if (cornerSequenceRef.current.join(',') === "TL,TR,BR,BL") {
           cornerSequenceRef.current = [];
           triggerSecretRoute();
         }
       } else {
-        cornerSequenceRef.current = []; 
+        cornerSequenceRef.current = [];
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('click', handleClickCorner);
-    
+
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('click', handleClickCorner);
@@ -334,17 +334,17 @@ export default function App() {
   // Sparkles generator inside Secret Route Overlay
   useEffect(() => {
     if (!secretRouteOpen) return;
-    
+
     const interval = setInterval(() => {
       const particle = document.createElement('div');
       particle.className = 'cursor-sparkle';
       particle.style.left = Math.random() * window.innerWidth + 'px';
       particle.style.top = Math.random() * window.innerHeight + 'px';
-      
+
       const size = 5 + Math.random() * 8;
       particle.style.width = size + 'px';
       particle.style.height = size + 'px';
-      
+
       const container = document.getElementById('secret-sparkles-container');
       if (container) {
         container.appendChild(particle);
@@ -355,7 +355,7 @@ export default function App() {
           duration: 1000 + Math.random() * 800
         }).onfinish = () => particle.remove();
       }
-      
+
     }, 100);
 
     return () => clearInterval(interval);
@@ -388,7 +388,7 @@ export default function App() {
   // ================= 6. UNLOCK SECTIONS CONTROLLER =================
   const unlockSection = (triggerId, nextSectionId) => {
     window.dispatchEvent(new CustomEvent('trigger-confetti'));
-    
+
     // Remove the current trigger card and unlock the next section
     setUnlockedSections((prev) => {
       const next = new Set(prev);
@@ -428,7 +428,7 @@ export default function App() {
         if (chatBubblesContainerRef.current) {
           chatBubblesContainerRef.current.scrollTop = chatBubblesContainerRef.current.scrollHeight;
         }
-        
+
         // If this is the last message, reveal the next trigger
         if (idx === chatData.length - 1) {
           setUnlockedSections((prev) => {
@@ -438,7 +438,7 @@ export default function App() {
           });
         }
       }, delay);
-      
+
       delay += 1800;
     });
   }, [unlockedSections]);
@@ -455,7 +455,7 @@ export default function App() {
     const list = config.reasonsList;
     const nextClicks = reasonsClicks + 1;
     setReasonsClicks(nextClicks);
-    
+
     const reasonIdx = nextClicks % list.length;
     setCurrentReason(list[reasonIdx]);
 
@@ -474,12 +474,12 @@ export default function App() {
     emoji.style.pointerEvents = 'none';
     emoji.style.zIndex = 9999;
     emoji.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
-    
+
     const driftX = (Math.random() - 0.5) * 80;
     const driftY = -(80 + Math.random() * 80);
-    
+
     document.body.appendChild(emoji);
-    
+
     const anim = emoji.animate([
       { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
       { transform: `translate(-50%, -50%) translate(${driftX}px, ${driftY}px) scale(0)`, opacity: 0 }
@@ -487,7 +487,7 @@ export default function App() {
       duration: 800 + Math.random() * 400,
       easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)'
     });
-    
+
     anim.onfinish = () => emoji.remove();
   };
 
@@ -544,7 +544,7 @@ export default function App() {
       const countdownDate = new Date(config.countdownTarget).getTime();
       const now = new Date().getTime();
       const distance = countdownDate - now;
-      
+
       if (distance < 0) {
         setTimeLeft({ days: '00', hours: '00', minutes: '00', seconds: '00' });
       } else {
@@ -552,7 +552,7 @@ export default function App() {
         const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
         const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
         const s = Math.floor((distance % (1000 * 60)) / 1000);
-        
+
         setTimeLeft({
           days: d < 10 ? "0" + d : d,
           hours: h < 10 ? "0" + h : h,
@@ -672,8 +672,8 @@ export default function App() {
           <div className="intro-logo-wrap">
             <div className="intro-cinematic-text">{introText}</div>
             {showIntroName && (
-              <div 
-                className="intro-logo glitch" 
+              <div
+                className="intro-logo glitch"
                 data-text={config.partnerName}
               >
                 {config.partnerName}
@@ -694,7 +694,7 @@ export default function App() {
         <SheepPasture />
 
         <div className="landing-scroll-wrap">
-          
+
           {/* Header */}
           <header className="landing-header">
             <h1 className="logo-text">Eid With You</h1>
@@ -712,10 +712,10 @@ export default function App() {
             <div className="card-container">
               <div className="card-3d">
                 <div className="card-shine"></div>
-                
+
                 {/* Music widget */}
-                <div 
-                  className={`music-toggle ${isMuted ? 'muted' : ''}`} 
+                <div
+                  className={`music-toggle ${isMuted ? 'muted' : ''}`}
                   onClick={toggleMusic}
                   title="تشغيل / كتم الصوت"
                 >
@@ -738,10 +738,10 @@ export default function App() {
                           <stop offset="100%" stopColor="#ffe259" />
                         </linearGradient>
                         <filter id="crescentGlow">
-                          <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                          <feGaussianBlur stdDeviation="3.5" result="blur" />
                           <feMerge>
-                            <feMergeNode in="blur"/>
-                            <feMergeNode in="SourceGraphic"/>
+                            <feMergeNode in="blur" />
+                            <feMergeNode in="SourceGraphic" />
                           </feMerge>
                         </filter>
                       </defs>
@@ -774,7 +774,7 @@ export default function App() {
             {/* Bottom: Tagline & Surprise triggers */}
             <div className="hero-bottom-triggers">
               <h2 className="hero-tagline">“كل عيد وانتي أقرب حاجة لقلبي ❤️”</h2>
-              
+
               {!surpriseActive && (
                 <button className="action-btn-hero" onClick={handleRevealSurprise}>
                   افتحي المفاجأة 🎁
@@ -802,7 +802,7 @@ export default function App() {
           {unlockedSections.has('timeline') && (
             <section className="timeline-section story-section revealed" id="timeline">
               <h2 className="section-title">حكايتنا ✨</h2>
-              
+
               <div className="timeline">
                 <div className="timeline-item left">
                   <div className="timeline-content">
@@ -897,16 +897,22 @@ export default function App() {
           {unlockedSections.has('gallery') && (
             <section className="gallery-section story-section revealed" id="gallery">
               <h2 className="section-title">ذكرياتنا 📸</h2>
+              <p className="gallery-subtitle">اضغطي على أي صورة لقراءة الحكاية الجميلة اللي وراها 💌</p>
+              
               <div className="gallery-grid">
                 {MEMORIES.map((memory, index) => (
-                  <div 
-                    key={memory.id} 
+                  <div
+                    key={memory.id}
                     className={`polaroid-card p-${index + 1}`}
                     onClick={() => setSelectedMemory(memory)}
                     style={{ cursor: 'pointer' }}
                   >
                     <div className="polaroid-img-wrap">
                       <img src={memory.image} alt={memory.title} />
+                      <div className="polaroid-hover-overlay">
+                        <span className="overlay-icon">❤️</span>
+                        <span className="overlay-text">افتحي الذكرى 📖</span>
+                      </div>
                     </div>
                     <div className="polaroid-caption">{memory.title}</div>
                   </div>
@@ -928,7 +934,7 @@ export default function App() {
           {unlockedSections.has('chat') && (
             <section className="chat-section story-section revealed" id="chat">
               <h2 className="section-title">حكاوينا اللطيفة 💬</h2>
-              
+
               <div className="chat-window">
                 <div className="chat-header">
                   <div className="chat-avatar">❤️</div>
@@ -938,7 +944,7 @@ export default function App() {
                   </div>
                   <div className="chat-send-btn">📞 🎥</div>
                 </div>
-                
+
                 <div ref={chatBubblesContainerRef} className="chat-bubbles-container">
                   {chatMessages.map((msg, idx) => (
                     <div key={idx} className={`chat-bubble ${msg.sender}`}>
@@ -949,13 +955,13 @@ export default function App() {
                     </div>
                   ))}
                 </div>
-                
+
                 <div className="chat-input-bar">
                   <div className="chat-input-placeholder">اكتب رسالة...</div>
                   <div className="chat-send-btn">🎤</div>
                 </div>
               </div>
-              
+
               {unlockedSections.has('trigger-starmap') && (
                 <div className="unlock-trigger-card" style={{ marginTop: '4rem' }}>
                   <p>انظري إلى شكل السماء ليلة لقائنا الأول 🌌</p>
@@ -974,9 +980,9 @@ export default function App() {
               <p style={{ fontSize: '1.1rem', color: '#e0d8f0', marginBottom: '2rem', maxWidth: '600px', marginLeft: 'auto', marginRight: 'auto', lineHeight: '1.8' }}>
                 هذه هي خريطة النجوم الحقيقية وشكل السماء ليلة لقائنا الأول. النجوم التي شهدت على بداية أجمل قصة حب في حياتي ✨
               </p>
-              
+
               <StarMap />
-              
+
               {unlockedSections.has('starmap') && !unlockedSections.has('countdown') && (
                 <div className="unlock-trigger-card" style={{ marginTop: '4rem' }}>
                   <p>تعالي نشوف خططنا الجاية وموعدنا القادم ⏳</p>
@@ -992,7 +998,7 @@ export default function App() {
           {unlockedSections.has('countdown') && (
             <section className="countdown-wishlist-section story-section revealed" id="countdown">
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6rem' }}>
-                
+
                 {/* Countdown */}
                 <div className="countdown-section">
                   <h2 className="section-title">موعدنا القادم ⏳</h2>
@@ -1046,8 +1052,8 @@ export default function App() {
               {unlockedSections.has('countdown') && !unlockedSections.has('gift') && (
                 <div className="unlock-trigger-card" style={{ marginTop: '6rem', borderColor: 'var(--gold)' }}>
                   <p>وصلنا للنهاية.. وجايبلك معايا هدية خاصة جداً 🎁</p>
-                  <button 
-                    className="unlock-trigger-btn" 
+                  <button
+                    className="unlock-trigger-btn"
                     onClick={() => unlockSection('countdown', 'gift')}
                     style={{ background: 'linear-gradient(135deg, var(--primary) 0%, #ff0055 100%)', color: 'white', boxShadow: '0 0 15px rgba(255, 51, 102, 0.4)' }}
                   >
@@ -1065,7 +1071,7 @@ export default function App() {
               <p style={{ fontSize: '1.15rem', color: '#ff80a3', marginBottom: '2rem', fontWeight: 700 }}>
                 اضغطي على صندوق الهدايا لفتحه 🎁
               </p>
-              
+
               <div className="gift-container" onClick={handleOpenGiftBox}>
                 <div className={`gift-box-3d ${giftOpen ? 'open' : ''} ${giftJiggle ? 'jiggle' : ''}`}>
                   <div className="gift-face face-front"><div className="gift-ribbon-v"></div></div>
@@ -1077,11 +1083,11 @@ export default function App() {
                     <div className="gift-ribbon-v" style={{ left: '95px', width: '20px' }}></div>
                     <div className="gift-ribbon-h" style={{ top: '95px', height: '20px' }}></div>
                   </div>
-                  
+
                   {/* Inside exploded surprise card */}
                   <div className="gift-surprise">
                     <div className="gift-photo-frame">
-                      <img src="/1.jpeg" alt="حبيبتي" />
+                      <img src="/6.jpeg" alt="حبيبتي" />
                     </div>
                     <div className="gift-message">
                       <p className="greeting-intro" style={{ color: 'var(--gold)', fontSize: '1.1rem', fontWeight: 800, marginBottom: '0.5rem' }}>إلى ملكة قلبي 👑</p>
@@ -1092,12 +1098,12 @@ export default function App() {
                   </div>
                 </div>
               </div>
-              
+
               {/* Proposal Ending Card */}
               {showEndingProposal && (
-                <div 
-                  className="unlock-trigger-card" 
-                  id="ending-proposal-card" 
+                <div
+                  className="unlock-trigger-card"
+                  id="ending-proposal-card"
                   style={{ opacity: 1, marginTop: '6rem', borderColor: 'var(--primary)' }}
                 >
                   <p style={{ fontSize: '1.45rem', lineHeight: '1.8' }}>هل انتي مستعدة تكملي باقي أعيادي معايا؟ ❤️</p>
@@ -1105,9 +1111,9 @@ export default function App() {
                     <button className="unlock-trigger-btn" onClick={() => handleProposalAnswer('yes')} style={{ padding: '0.9rem 2.5rem', fontSize: '1.25rem' }}>
                       أكيد ❤️
                     </button>
-                    <button 
-                      className="unlock-trigger-btn" 
-                      onClick={() => handleProposalAnswer('ofcourse')} 
+                    <button
+                      className="unlock-trigger-btn"
+                      onClick={() => handleProposalAnswer('ofcourse')}
                       style={{ padding: '0.9rem 2.5rem', fontSize: '1.25rem', background: 'linear-gradient(135deg, var(--primary) 0%, #ff0055 100%)', color: 'white', boxShadow: '0 0 15px rgba(255, 51, 102, 0.4)' }}
                     >
                       طبعاً ❤️
@@ -1115,12 +1121,12 @@ export default function App() {
                   </div>
                 </div>
               )}
-              
+
               {/* Proposal final result */}
               {proposalAnswer !== null && (
-                <div 
-                  className="unlock-trigger-card" 
-                  id="proposal-result-card" 
+                <div
+                  className="unlock-trigger-card"
+                  id="proposal-result-card"
                   style={{ opacity: 1, marginTop: '3rem', borderColor: 'var(--gold)', background: 'linear-gradient(135deg, rgba(31, 20, 58, 0.8) 0%, rgba(13, 8, 31, 0.8) 100%)' }}
                 >
                   <p style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--gold)', textShadow: '0 0 15px rgba(255, 226, 89, 0.4)' }}>
@@ -1141,36 +1147,36 @@ export default function App() {
           <div className="dev-modal-card" style={{ position: 'relative' }}>
             <span className="dev-close" onClick={() => setDevModalOpen(false)}>&times;</span>
             <h3 className="dev-modal-title">لوحة التحكم والمحاذاة ⚙️</h3>
-            
+
             <div className="dev-field">
               <label>اسم حبيبتكِ (يظهر في الإنترو والصفحة):</label>
-              <input 
-                type="text" 
-                value={formPartnerName} 
-                onChange={(e) => setFormPartnerName(e.target.value)} 
+              <input
+                type="text"
+                value={formPartnerName}
+                onChange={(e) => setFormPartnerName(e.target.value)}
                 placeholder="مثال: منار"
               />
             </div>
-            
+
             <div className="dev-field">
               <label>تاريخ أول مقابلة / ذكرى (للخريطة الفلكية):</label>
-              <input 
-                type="date" 
-                value={formAnniversaryDate} 
-                onChange={(e) => setFormAnniversaryDate(e.target.value)} 
+              <input
+                type="date"
+                value={formAnniversaryDate}
+                onChange={(e) => setFormAnniversaryDate(e.target.value)}
               />
             </div>
-            
+
             <div className="dev-field">
               <label>تاريخ ووقت أول خروجة في العيد (للعداد التنازلي):</label>
-              <input 
-                type="text" 
-                value={formCountdownTarget} 
-                onChange={(e) => setFormCountdownTarget(e.target.value)} 
+              <input
+                type="text"
+                value={formCountdownTarget}
+                onChange={(e) => setFormCountdownTarget(e.target.value)}
                 placeholder="مثال: May 27, 2026 18:00:00"
               />
             </div>
-            
+
             <div className="dev-field">
               <label>تسجيل الرسالة الصوتية المخفية (الحد الأقصى 10 ثوانٍ) 🎙️:</label>
               <button className="dev-record-btn" onClick={startRecording}>
@@ -1181,7 +1187,7 @@ export default function App() {
                 <audio src={audioPreviewUrl} controls style={{ width: '100%', marginTop: '10px' }} />
               )}
             </div>
-            
+
             <button className="dev-save-btn" onClick={handleSaveConfig}>
               حفظ الإعدادات وتصدير الكود 💾
             </button>
