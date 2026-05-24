@@ -10,7 +10,7 @@ import StarMap from './components/StarMap';
 
 const DEFAULT_CONFIG = {
   partnerName: "حبيبتي",
-  firstMeetingDate: "2025-05-24",
+  firstMeetingDate: "2026-02-02",
   countdownTarget: "May 27, 2026 18:00:00",
   voiceMessageBase64: "",
   reasonsList: [
@@ -33,7 +33,7 @@ const MEMORIES = [
     id: 1,
     title: "أحلى يوم ❤️",
     image: "/romantic_couple_stars.png",
-    description: "اليوم اللي السماء تزينت فيه بأجمل النجوم، لما تقابلنا وحسينا إن الكون كله بيضحك لنا. اليوم ده محفور في قلبي كبداية لكل حاجة حلوة في حياتي."
+    description: "في تاريخ مميز جداً 2/2/2026، اليوم اللي عرفت فيه أجمل وأطهر قلب في حياتي. السماء في اليوم ده كانت شاهدة على بداية قصة حبنا وبداية كل حاجة حلوة بتمناها من الدنيا ❤️"
   },
   {
     id: 2,
@@ -626,7 +626,7 @@ export default function App() {
   const handleSaveConfig = () => {
     const updated = {
       partnerName: formPartnerName || "حبيبتي",
-      firstMeetingDate: formAnniversaryDate || "2025-05-24",
+      firstMeetingDate: formAnniversaryDate || "2026-02-02",
       countdownTarget: formCountdownTarget || "May 27, 2026 18:00:00",
       voiceMessageBase64: voiceBase64 || config.voiceMessageBase64 || "",
       reasonsList: config.reasonsList || DEFAULT_CONFIG.reasonsList
@@ -794,9 +794,9 @@ export default function App() {
               <div className="timeline">
                 <div className="timeline-item left">
                   <div className="timeline-content">
-                    <div className="timeline-date">البداية الجميلة</div>
-                    <h3 className="timeline-title">يوم ما اتقابلنا ✨</h3>
-                    <p className="timeline-desc">أول خطوة خطيناها مع بعض، اليوم اللي نور فيه حياتي بنوركِ وجمال ضحكتكِ.</p>
+                    <div className="timeline-date">البداية الجميلة (2/2/2026)</div>
+                    <h3 className="timeline-title">يوم ما اتقابلنا وعرفت عيوني طريق الفرح ✨</h3>
+                    <p className="timeline-desc">أول خطوة خطيناها مع بعض، اليوم اللي نور فيه حياتي بنوركِ وجمال ضحكتكِ، ومن ساعتها وحياتي كلها اتغيرت للأحسن والأجمل.</p>
                   </div>
                 </div>
                 <div className="timeline-item right">
