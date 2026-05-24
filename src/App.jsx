@@ -31,21 +31,33 @@ const DEFAULT_CONFIG = {
 const MEMORIES = [
   {
     id: 1,
-    title: "أحلى يوم ❤️",
-    image: "/romantic_couple_stars.png",
-    description: "في تاريخ مميز جداً 2/2/2026، اليوم اللي عرفت فيه أجمل وأطهر قلب في حياتي. السماء في اليوم ده كانت شاهدة على بداية قصة حبنا وبداية كل حاجة حلوة بتمناها من الدنيا ❤️"
+    title: "ضحكتكِ الحلوة ❤️",
+    image: "/1.jpeg",
+    description: "ضحكتكِ اللي بتنور دنيتي وبتخليني أحس إن مفيش مشاكل في العالم. الصورة دي بتفكرني بأجمل لحظة ضحكنا فيها سوا من قلبنا في بداية حكايتنا يوم 2/2/2026 ✨"
   },
   {
     id: 2,
-    title: "كل عام وأنتِ بقلبي ✨",
-    image: "/eid_greeting_gold.png",
-    description: "كل عيد بيعدي وإحنا مع بعض هو فرحة مضاعفة. كلامك، طيبتك، وحبك هما أحلى عيدية باخدها كل سنة. ربنا يديمك في قلبي دايماً."
+    title: "يوم مميز ✨",
+    image: "/2.jpeg",
+    description: "كل دقيقة وتفصيلة قضيناها سوا في اليوم ده محفورة في ذاكرتي. وجودك جنبي هو أحلى وأجمل نعمة بشكر ربنا عليها دايماً يا كل حياتي ❤️"
   },
   {
     id: 3,
-    title: "أجمل ضحكة 🐑",
-    image: "/eid_cute_sheep.png",
-    description: "ضحكتكِ هي النور اللي بيمحي أي هم في لحظة. كل ما بشوف ضحكتكِ بحس إن الدنيا لسه بخير، وإنكِ أجمل رزق ربنا أنعم بيه عليا."
+    title: "نظرة عيونك 💖",
+    image: "/3.jpeg",
+    description: "العيون اللي بتديني الأمان والدفا في عز البرد. نظرة عينك بتخليني أحس إني ملكت الكون كله وما فيه. ربنا يخليكي ليا يا عيدي الدائم."
+  },
+  {
+    id: 4,
+    title: "تفاصيلنا اللطيفة 😍",
+    image: "/4.jpeg",
+    description: "طريقتنا اللطيفة في الكلام، ضحكتنا المشتركة، وتفاهمنا من غير كلام. كل تفصيلة صغيرة في علاقتنا بتمثل جزء كبير من سعادتي الكبيرة معاكي."
+  },
+  {
+    id: 5,
+    title: "حبيبتي للأبد 💍",
+    image: "/5.jpeg",
+    description: "عهدي الدائم ليكي إنكِ هتفضلي الأولى والأخيرة في قلبي، ملكة أيامي وأعيادي الجاية وكل سنين عمري الجاية مع بعض في حب وسعادة دايماً ❤️"
   }
 ];
 
@@ -958,7 +970,7 @@ export default function App() {
           {/* Section 6: Star Map */}
           {unlockedSections.has('starmap') && (
             <section className="starmap-section story-section revealed" id="starmap" style={{ textAlign: 'center' }}>
-              <h2 className="section-title">السماء يوم ما حياتي اتغيرت 🌌</h2>
+              <h2 className="section-title"> يوم ما عرفتك السما اتغيرات 🌌</h2>
               <p style={{ fontSize: '1.1rem', color: '#e0d8f0', marginBottom: '2rem', maxWidth: '600px', marginLeft: 'auto', marginRight: 'auto', lineHeight: '1.8' }}>
                 هذه هي خريطة النجوم الحقيقية وشكل السماء ليلة لقائنا الأول. النجوم التي شهدت على بداية أجمل قصة حب في حياتي ✨
               </p>
@@ -1069,7 +1081,7 @@ export default function App() {
                   {/* Inside exploded surprise card */}
                   <div className="gift-surprise">
                     <div className="gift-photo-frame">
-                      <img src="/romantic_couple_stars.png" alt="حبيبتي" />
+                      <img src="/1.jpeg" alt="حبيبتي" />
                     </div>
                     <div className="gift-message">
                       <p className="greeting-intro" style={{ color: 'var(--gold)', fontSize: '1.1rem', fontWeight: 800, marginBottom: '0.5rem' }}>إلى ملكة قلبي 👑</p>

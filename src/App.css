@@ -449,6 +449,8 @@ body.scroll-locked {
 .polaroid-card.p-1 { transform: rotate(-4deg); }
 .polaroid-card.p-2 { transform: rotate(1deg); }
 .polaroid-card.p-3 { transform: rotate(5deg); }
+.polaroid-card.p-4 { transform: rotate(-3deg); }
+.polaroid-card.p-5 { transform: rotate(2deg); }
 
 .polaroid-card:hover {
     transform: rotate(0deg) translateY(-15px) scale(1.08);
