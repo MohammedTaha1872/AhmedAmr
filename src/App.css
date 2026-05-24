@@ -1333,27 +1333,28 @@ body.scroll-locked {
     box-shadow: 0 5px 15px rgba(0,0,0,0.5);
     z-index: 12;
 }
-.gift-box-3d.open .face-front  { transform: rotateX(90deg) translateZ(100px); transform-origin: bottom center; opacity: 0.1; }
-.gift-box-3d.open .face-back   { transform: rotateX(-90deg) translateZ(100px); transform-origin: top center; opacity: 0.1; }
-.gift-box-3d.open .face-left   { transform: rotateY(-90deg) rotateZ(90deg) translateZ(100px); transform-origin: center left; opacity: 0.1; }
-.gift-box-3d.open .face-right  { transform: rotateY(90deg) rotateZ(-90deg) translateZ(100px); transform-origin: center right; opacity: 0.1; }
+.gift-box-3d.open .face-front  { transform: rotateX(90deg) translateZ(100px); transform-origin: bottom center; opacity: 0; pointer-events: none; }
+.gift-box-3d.open .face-back   { transform: rotateX(-90deg) translateZ(100px); transform-origin: top center; opacity: 0; pointer-events: none; }
+.gift-box-3d.open .face-left   { transform: rotateY(-90deg) rotateZ(90deg) translateZ(100px); transform-origin: center left; opacity: 0; pointer-events: none; }
+.gift-box-3d.open .face-right  { transform: rotateY(90deg) rotateZ(-90deg) translateZ(100px); transform-origin: center right; opacity: 0; pointer-events: none; }
+.gift-box-3d.open .face-bottom { opacity: 0; pointer-events: none; }
 .gift-box-3d.open .face-top    { transform: translateY(-300px) rotateX(120deg) rotateY(45deg); opacity: 0; pointer-events: none; }
 
 .gift-surprise {
     position: absolute;
-    width: 220px;
-    height: 320px;
-    left: -10px;
-    top: -60px;
+    width: 240px;
+    height: 380px;
+    left: -20px;
+    top: -90px;
     background: linear-gradient(135deg, #1f143a 0%, #0d081f 100%);
     border: 2px solid var(--gold);
     border-radius: 20px;
-    padding: 1.5rem 1rem;
+    padding: 1.5rem 1.1rem;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     box-shadow: 0 10px 40px rgba(255,226,89,0.3);
     opacity: 0;
     transform: translateZ(0) scale(0.2);

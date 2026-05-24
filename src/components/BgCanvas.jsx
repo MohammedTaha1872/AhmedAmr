@@ -120,6 +120,37 @@ export default function BgCanvas() {
       }
     }
 
+    class Heart {
+      constructor() {
+        this.x = Math.random() * bgW;
+        this.y = bgH + Math.random() * 50;
+        this.size = 6 + Math.random() * 8;
+        this.speedY = -(0.3 + Math.random() * 0.7);
+        this.speedX = (Math.random() - 0.5) * 0.3;
+        this.alpha = 0.3 + Math.random() * 0.6;
+        this.decay = 0.001 + Math.random() * 0.0025;
+      }
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX;
+        this.alpha -= this.decay;
+      }
+      draw() {
+        if (this.alpha <= 0) return;
+        ctx.save();
+        ctx.fillStyle = `rgba(255, 105, 180, ${this.alpha * 0.35})`;
+        ctx.beginPath();
+        const x = this.x;
+        const y = this.y;
+        const size = this.size;
+        ctx.moveTo(x, y);
+        ctx.bezierCurveTo(x - size / 2, y - size / 2, x - size, y + size / 3, x, y + size);
+        ctx.bezierCurveTo(x + size, y + size / 3, x + size / 2, y - size / 2, x, y);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
     resizeBg();
     window.addEventListener('resize', resizeBg);
 
@@ -128,6 +159,7 @@ export default function BgCanvas() {
       stars.push(new Star());
     }
 
+    let hearts = [];
     shootingStars = [new ShootingStar()];
 
     function animateBg() {
@@ -148,6 +180,18 @@ export default function BgCanvas() {
         s.draw();
         if (s.alpha <= 0 || s.y < 0) {
           sparkles.splice(idx, 1);
+        }
+      });
+
+      if (hearts.length < 15 && Math.random() < 0.05) {
+        hearts.push(new Heart());
+      }
+
+      hearts.forEach((h, idx) => {
+        h.update();
+        h.draw();
+        if (h.alpha <= 0 || h.y < -20) {
+          hearts.splice(idx, 1);
         }
       });
 
