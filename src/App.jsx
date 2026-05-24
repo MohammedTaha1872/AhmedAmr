@@ -9,12 +9,13 @@ import ThreeMoon from './components/ThreeMoon';
 import StarMap from './components/StarMap';
 
 const DEFAULT_CONFIG = {
-  partnerName: "حبيبتي",
+  partnerName: "جنى",
   firstMeetingDate: "2026-02-02",
   countdownTarget: "May 27, 2026 18:00:00",
   voiceMessageBase64: "",
   reasonsList: [
     "عشان ضحكتك اللي بتنور دنيتي ❤️",
+    
     "عشان قلبك الطيب الحنين اللي بيساع الكون 💖",
     "عشان تفاصيلك البسيطة واهتمامك بكل حاجة تخصنا 😍",
     "عشان وجودك جنبي بيمسح أي تعب أو حزن 🧸",
@@ -697,7 +698,8 @@ export default function App() {
 
           {/* Header */}
           <header className="landing-header">
-            <h1 className="logo-text">Eid With You</h1>
+            <h1 className="logo-text">A &amp; J</h1>
+            <div className="couple-badge">أحمد ❤️ جنى</div>
           </header>
 
           {/* Section 1: Hero Section (Always Unlocked) */}
@@ -764,7 +766,7 @@ export default function App() {
                     <div className="separator-line"></div>
                     <div className="greeting-outro">مع كل حبي ووفائي ❤️</div>
                     <div className="card-author" onClick={handleSignatureClick}>
-                      Web by Eng. Muhammad Taha
+                      Ahmed ❤️ Jana
                     </div>
                   </div>
                 </div>
@@ -1227,7 +1229,7 @@ export default function App() {
         <footer className="landing-footer">
           <p className="footer-greeting">عيد أضحى مبارك يا أجمل نعمة في حياتي ❤️</p>
           <p className="footer-credit" onClick={handleSignatureClick}>
-            Web by Eng. Muhammad Taha
+            Ahmed &amp; Jana • 2/2/2026 ❤️
           </p>
         </footer>
       </div>
